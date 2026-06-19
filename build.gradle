@@ -1,0 +1,31 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
+}
+
+application {
+    mainClass = 'org.example.Main'
+}
+tasks.register('prepareDocs', Copy) {
+
+    description = 'Copies files'
+
+    group = 'documentation'
+
+    from('src/main/resources/website') {
+
+        include '**/*.html'
+        include '**/*.css'
+        include '**/*.png'
+        include '**/*.jpg'
+    }
+
+    into("$rootDir/docs")
+}
